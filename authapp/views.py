@@ -150,3 +150,5 @@ def enroll(request):
 
 
     return render(request,"enroll.html",context)
+
+# test
