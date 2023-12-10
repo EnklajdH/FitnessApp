@@ -7,9 +7,6 @@ from authapp.models import Contact,MembershipPlan,Trainer,Enrollment,Gallery,Att
 def Home(request):
     return render(request,"index.html")
 
-def about(request):
-    return render(request, "about.html")
-
 def gallery(request):
     posts=Gallery.objects.all()
     context={"posts":posts}
@@ -154,3 +151,7 @@ def enroll(request):
 
     return render(request,"enroll.html",context)
 
+# test
+
+#Test2
+#test3
