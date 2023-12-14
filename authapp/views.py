@@ -38,12 +38,13 @@ def profile(request):
     if not request.user.is_authenticated:
         messages.warning(request,"Please Login and Try Again")
         return redirect('/login')
-    user_phone=request.user
-    posts=Enrollment.objects.filter(PhoneNumber=user_phone)
-    attendance=Attendance.objects.filter(phonenumber=user_phone)
-    print(posts)
-    context={"posts":posts,"attendance":attendance}
-    return render(request,"profile.html",context)
+    else:
+        user_phone = request.user
+        posts = Enrollment.objects.filter(PhoneNumber=user_phone)
+        attendance = Attendance.objects.filter(phonenumber=user_phone)
+        print(posts)
+        context = {"posts": posts, "attendance":attendance}
+        return render(request,"profile.html",context)
 
 
 def signup(request):
@@ -144,8 +145,7 @@ def enroll(request):
         member=request.POST.get('member')
         trainer=request.POST.get('trainer')
         reference=request.POST.get('reference')
-        address=request.POST.get('address')
-        query=Enrollment(FullName=FullName,Email=email,Gender=gender,PhoneNumber=PhoneNumber,DOB=DOB,SelectMembershipplan=member,SelectTrainer=trainer,Reference=reference,Address=address)
+        query=Enrollment(FullName=FullName,Email=email,Gender=gender,PhoneNumber=PhoneNumber,DOB=DOB,SelectMembershipplan=member,SelectTrainer=trainer,Reference=reference,)
         query.save()
         messages.success(request,"Thanks For Enrollment")
         return redirect('/join')

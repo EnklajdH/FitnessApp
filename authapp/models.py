@@ -22,7 +22,6 @@ class Enrollment(models.Model):
     SelectMembershipplan=models.CharField(max_length=200)
     SelectTrainer=models.CharField(max_length=55)
     Reference=models.CharField(max_length=55)
-    Address=models.TextField()
     paymentStatus=models.CharField(max_length=55,blank=True,null=True)
     Price=models.IntegerField(max_length=55,blank=True,null=True)
     DueDate=models.DateTimeField(blank=True,null=True)
