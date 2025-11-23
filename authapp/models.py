@@ -1,4 +1,4 @@
-from distutils.command.upload import upload
+
 from django.db import models
 
 # Create your models here.
@@ -51,8 +51,10 @@ class Gallery(models.Model):
     title=models.CharField(max_length=100)
     img=models.ImageField(upload_to='gallery')
     timeStamp=models.DateTimeField(auto_now_add=True,blank=True)
-    def __int__(self):
-        return self.id
+
+    def __str__(self):
+        return self.title
+
 
 
 class Attendance(models.Model):
